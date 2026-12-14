@@ -1,0 +1,9 @@
+{
+  "name": "git",
+  "version": "0.1.0",
+  "description": "Git workflow: per-user identity and SSH key, changelogs in UTC or local time, and atomic commits behind a changelog gate / Flujo de Git: identidad y llave SSH por usuario, CHANGELOG en UTC o en hora local y commits atómicos con el CHANGELOG como requisito",
+  "license": "GPL-3.0-or-later",
+  "author": {
+    "name": "Rodrigo Álvarez"
+  }
+}

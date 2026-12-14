@@ -1,0 +1,20 @@
+{
+  "marketplace": "agora",
+  "project_mode": "personal",
+  "org": "Rodrigo Álvarez",
+  "org_namespaces": ["FaradaySTEM", "incognia"],
+  "forge_host": "github.com",
+  "licence_holder": "Rodrigo Ernesto Álvarez Aguilera",
+  "licences": ["GPL-3.0-or-later", "MIT"],
+  "licence_footer_language": "es-MX",
+  "email_domains": [],
+  "company_fields": [],
+  "conversation_languages": ["es", "en"],
+  "format_mode": "regional",
+  "local_tz": "CST6",
+  "local_tz_label": {
+    "es": "CST de Ciudad de México (UTC-6)",
+    "en": "Mexico City CST (UTC-6)"
+  },
+  "region_language": "es-MX"
+}
