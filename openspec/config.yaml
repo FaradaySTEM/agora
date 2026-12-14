@@ -1,0 +1,24 @@
+schema: spec-driven
+
+context: |
+  agora is one person's marketplace of Claude Code plugins (project mode `personal`,
+  format mode `regional`), hosted on GitHub in the FaradaySTEM organisation.
+
+  Language: every artifact is written in international English (UK). Keep OpenSpec's
+  structural headings and the SHALL/MUST keywords.
+
+  AGENTS.md holds the instance parameters and the plugin rules. Read it first, and say so
+  when a change departs from it. Requirements name parameters in braces, for example
+  `{MARKETPLACE}`; their values live in the design of bootstrap-skill-marketplace.
+
+  Never write an internal address, host name, secret path, token or personal email into an
+  artifact.
+
+rules:
+  specs:
+    - One capability per plugin (plugin-<name>), plus marketplace-repository and cross-cutting-rules
+    - Keep each requirement description at 500 characters or fewer; put examples and edge cases in scenarios
+  design:
+    - Trace each skill to its origin in the rules repository, or mark it as new
+  tasks:
+    - Group tasks by plugin, in build order, and end with verification
