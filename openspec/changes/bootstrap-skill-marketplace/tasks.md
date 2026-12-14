@@ -32,7 +32,7 @@ before committing it. The tasks below name the known cases.
 - [x] 2.4 Fill the placeholders of the kit's `AGENTS.md` (what the repository is, plugin rules, languages, Git workflow, parameters) and keep its `CLAUDE.md` holding only `@AGENTS.md`
 - [x] 2.5 Adapt the kit's `CONTRIBUTING.md` and `RELEASING.md`: layout, manifest fields, description languages, version rule, validation commands, documentation languages, Git workflow, review and security
 - [x] 2.6 Complete the kit's `README.md` in `{DOC_LANGUAGE}`: installation, access check, updates, team-repository scope, plugin table, layout, contributing and security; then one `README.<lang>.md` per `{DOC_TRANSLATIONS}` with the same structure
-- [ ] 2.7 Create `TODO.md` (the kit ships none), and `CHANGELOG.md` from the kit's `templates/CHANGELOG.multinational.md` or `templates/CHANGELOG.regional.md`, as `{FORMAT_MODE}` declares (UTC or `{LOCAL_TZ}`)
+- [x] 2.7 Create `TODO.md` (the kit ships none), and `CHANGELOG.md` from the kit's `templates/CHANGELOG.multinational.md` or `templates/CHANGELOG.regional.md`, as `{FORMAT_MODE}` declares (UTC or `{LOCAL_TZ}`)
 - [x] 2.8 Run `claude plugin validate .`
 
 ## 3. Shared rules
@@ -61,7 +61,7 @@ before committing it. The tasks below name the known cases.
 - [ ] 4.12 Write `scripts/license.py` (`plan`, `apply`, markers, approval exit codes, the choice among `{LICENCES}`) and the `/git:license` skill with the `{ORG_NAMESPACES}` check, from the origin's `.agents/skills/licensing/SKILL.md`, `cot/licensing.md`, `rulesets/LICENSING.md` and `rulesets/ATTRIBUTION.md`
 - [ ] 4.12b Write `scripts/check_pr.sh` and the `/git:pr-check` skill from the origin's `scripts/check-pr.sh`, `rulesets/PR_CHECK.md` and `cot/pr_check.md`, with its tests; the origin's check for future changelog dates fixes Mexico City time (`TZ=CST6` and its messages): use UTC or `{LOCAL_TZ}`, as `{FORMAT_MODE}` declares. Document the CI job that runs it from a pinned marketplace version
 - [ ] 4.13 Validate the plugin, update the README table and its translations, and record the release in `CHANGELOG.md`
-- [ ] 4.14 Commit the marketplace with its own changelog skill (the one of its `{FORMAT_MODE}`) and `/git:commit`, the first commit included, loading the plugin from its local folder (`claude --plugin-dir ./plugins/git`) until it is installed
+- [x] 4.14 Commit the marketplace with its own changelog skill (the one of its `{FORMAT_MODE}`) and `/git:commit`, the first commit included, loading the plugin from its local folder (`claude --plugin-dir ./plugins/git`) until it is installed
 
 ## 5. `ai` plugin
 
@@ -72,7 +72,7 @@ before committing it. The tasks below name the known cases.
 
 ## 10. CI and catalogue
 
-- [ ] 10.1 Add a CI job that compares every copy of `python_check.py` with `scripts/python_check.py`
+- [x] 10.1 Add a CI job that compares every copy of `python_check.py` with `scripts/python_check.py`
 - [ ] 10.2 Starting from the kit's `ci/gitlab-ci.yaml` or `ci/github.yaml` (by `{GIT_HOST}`), add a CI job that runs `claude plugin validate` on the marketplace and every plugin on each merge or pull request, on a glibc slim image with an explicit version
 - [ ] 10.3 If `{CATALOGUE}` is enabled, write `scripts/build_catalogue.py` and a job that publishes the page from the default branch on an isolated runner
 - [ ] 10.4 Turn off the forge's shared fallback runners if the instance's policy requires its own, and put tags on every job

@@ -5,6 +5,8 @@
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
 ## [2026-12-14] - Bootstrap of the agora marketplace
 
+- docs: tick tasks 2.7, 4.14 and 10.1 of the `bootstrap-skill-marketplace` change as done
+- ci: drop the unproven-validation note from the workflow and close its `TODO.md` item now that `claude plugin validate` has run unauthenticated on GitHub's runners
 - ci: add the GitHub Actions workflow that validates the catalogue and every plugin and runs the script tests
 - feat(git): add the `/git:commit` skill with `commit_trailer.py`, `commit_guard.py` and `secret_scan.py` for atomic commits behind the changelog gate, and the commit hooks
 - feat(git): add the `/git:changelog` and `/git:changelogger` skills with `changelog.py`, `CHANGELOG_RULES.md` and `LINGUISTICS.md`
