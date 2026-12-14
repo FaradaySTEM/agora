@@ -5,6 +5,7 @@
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
 ## [2026-12-14] - Bootstrap of the agora marketplace
 
+- ci: install Gitleaks once, from shared `GITLEAKS_VERSION` and `GITLEAKS_SHA256` variables, so that the script tests and the history scan use the same checksum-verified binary
 - docs: tick tasks 2.7, 4.14 and 10.1 of the `bootstrap-skill-marketplace` change as done
 - ci: drop the unproven-validation note from the workflow and close its `TODO.md` item now that `claude plugin validate` has run unauthenticated on GitHub's runners
 - ci: add the GitHub Actions workflow that validates the catalogue and every plugin and runs the script tests
