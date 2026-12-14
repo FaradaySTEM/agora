@@ -1,4 +1,3 @@
-# Not proven yet: confirm on the first run that `claude plugin validate` works unauthenticated.
 name: CI
 
 on:
