@@ -10,12 +10,15 @@
     {
       "name": "git",
       "source": "./plugins/git",
-      "description": "Git workflow: per-user identity and SSH key, changelogs in UTC or local time, and atomic commits behind a changelog gate / Flujo de Git: identidad y llave SSH por usuario, CHANGELOG en UTC o en hora local y commits atómicos con el CHANGELOG como requisito",
+      "description": "Git workflow: per-user identity and SSH key, changelogs in UTC or local time, atomic commits behind a changelog gate, pull and merge requests, releases and licences / Flujo de Git: identidad y llave SSH por usuario, CHANGELOG en UTC o en hora local, commits atómicos con el CHANGELOG como requisito, pull requests y merge requests, releases y licencias",
       "tags": [
         "git",
         "changelog",
         "commit",
-        "ssh"
+        "ssh",
+        "pull-request",
+        "release",
+        "licence"
       ]
     }
   ]

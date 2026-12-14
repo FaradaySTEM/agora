@@ -46,7 +46,7 @@ Then add the marketplace as `git@github-agora:FaradaySTEM/agora.git`.
 
 | Plugin | Owner | Version | Skills |
 |--------|-------|---------|--------|
-| [`git`](./plugins/git/README.md) | Rodrigo Álvarez | 0.1.0 | `/git:init`, `/git:changelogger`, `/git:changelog`, `/git:commit` |
+| [`git`](./plugins/git/README.md) | Rodrigo Álvarez | 0.2.0 | `/git:init`, `/git:changelogger`, `/git:changelog`, `/git:commit`, `/git:pr`, `/git:pr-check`, `/git:release`, `/git:license` |
 
 ### Two marketplaces with a plugin of the same name
 
