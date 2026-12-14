@@ -1,4 +1,4 @@
-"""Tests of plugins/git/scripts/forge.py, with fake gh and glab."""
+"""Tests of plugins/git/scripts/forge.py and release.py, with fake gh and glab."""
 
 import json
 import os
@@ -102,3 +102,104 @@ class FactsTest(ForgeCase):
             result = self.run_script("forge.py", "normalise", url)
             self.assertEqual(result.returncode, 2, url)
             self.assertNotIn("secret", result.stderr)
+
+
+CHANGELOG = "# Changelog\n\n**Note:** All dates are in UTC.\n\n## [2026-01-01] - One\n\n"
+
+
+class ReleaseTest(ForgeCase):
+    def setUp(self):
+        super().setUp()
+        self.answer("repos/ada/x", {"default_branch": "main"})
+        self.answer("repos/ada/x/releases?per_page=100", [])
+
+    def check(self, version):
+        result = self.run_script("release.py", "check", version, cwd=self.repo)
+        return result.returncode, json.loads(result.stdout) if result.stdout else None, result.stderr
+
+    def tag(self, name):
+        self.git("tag", "-a", name, "-m", name)
+        self.git("push", "-q", "origin", name)
+
+    def test_first_release(self):
+        self.publish("feat: one", changelog=CHANGELOG + "- feat: one\n")
+        code, data, error = self.check("v0.1.0")
+        self.assertEqual((code, data["problems"], error), (0, [], ""))
+        self.assertEqual((data["previous"]["tag"], data["language"]), (None, "en"))
+
+    def test_version_format(self):
+        self.publish("feat: one")
+        for version in ("1.2.0", "v1.2", "v1.2.0-rc1", "v01.2.0"):
+            self.assertEqual(self.check(version)[0], 2, version)
+        self.assertIn("v1.2.0", self.check("1.2.0")[2])
+
+    def test_version_against_the_changes(self):
+        self.publish("feat: one", changelog=CHANGELOG + "- feat: one\n")
+        self.tag("v1.2.3")
+        self.publish("fix: two", changelog=CHANGELOG + "- fix: two\n- feat: one\n")
+        self.assertEqual(self.check("v1.2.4")[0], 0)
+        self.assertEqual([entry["text"] for entry in self.check("v1.2.4")[1]["changelog"]], ["fix: two"])
+        self.assertEqual(self.check("v1.3.0")[0], 1)  # larger than the changes need
+        self.assertEqual(self.check("v1.2.5")[0], 1)  # skips one
+        self.assertEqual(self.check("v1.2.2")[0], 3)  # older
+        self.publish("feat: three")
+        self.assertEqual(self.check("v1.2.4")[1]["bump"], {"required": "minor", "asked": "patch"})
+        self.assertEqual(self.check("v1.2.4")[0], 1)
+        self.assertEqual(self.check("v1.3.0")[0], 0)
+        self.publish("fix!: four")
+        self.assertEqual(self.check("v1.3.0")[1]["bump"]["required"], "major")
+
+    def test_breaking_change_before_1_0_and_empty_bodies(self):
+        self.publish("feat: one", changelog=CHANGELOG + "- feat: one\n")
+        self.tag("v0.1.0")
+        self.publish("fix: two\n\nBREAKING CHANGE: no more one", changelog=CHANGELOG + "- fix: two\n- feat: one\n")
+        self.publish("docs: three")
+        code, data, _ = self.check("v0.2.0")
+        self.assertEqual((code, data["bump"]["required"], len(data["commits"])), (0, "minor", 2))
+
+    def test_state_of_the_repository(self):
+        self.publish("feat: one", changelog=CHANGELOG + "- feat: one\n")
+        self.write("file.txt", "pending")
+        self.assertIn("uncommitted", self.check("v0.1.0")[2])
+        self.commit_all("fix: two")
+        self.assertIn("1 commits ahead", self.check("v0.1.0")[2])
+        self.git("push", "-q", "origin", "HEAD")
+        self.git("switch", "-q", "-c", "topic")
+        self.assertIn("the current branch is topic", self.check("v0.1.0")[2])
+
+    def test_tags_and_releases_in_use(self):
+        self.publish("feat: one", changelog=CHANGELOG + "- feat: one\n")
+        self.tag("v0.1.0")
+        code, _, error = self.check("v0.1.0")
+        self.assertEqual(code, 3)
+        self.assertIn("v0.1.0 already exists on origin", error)
+        self.git("tag", "0.2.0")
+        self.git("tag", "v0.3")
+        self.assertIn("not vX.Y.Z: 0.2.0, v0.3", self.check("v0.4.0")[2])
+        self.answer("repos/ada/x/releases?per_page=100", [{"tag_name": "v9.0.0", "name": "v9.0.0 — Lost"}])
+        self.assertIn("releases without a tag on origin: v9.0.0", self.check("v0.4.0")[2])
+
+    def test_dev_branch(self):
+        self.publish("feat: one", changelog=CHANGELOG + "- feat: one\n")
+        self.git("switch", "-q", "-c", "dev")
+        self.publish("feat: two")
+        code, data, _ = self.check("v0.1.0")
+        self.assertEqual((code, data["source_branch"], data["default_branch"]), (0, "dev", "main"))
+
+    def test_fork_asks_only_about_itself(self):
+        self.publish("feat: one", changelog=CHANGELOG + "- feat: one\n")
+        self.answer("repos/ada/x", {"default_branch": "main", "parent": {"full_name": "up/x"}})
+        self.answer("repos/up/x/git/ref/tags/v1.0.0", {"ref": "refs/tags/v1.0.0"})
+        self.tag("v1.0.0")
+        self.publish("fix: two")
+        data = self.check("v1.0.1")[1]
+        self.assertEqual(data["previous"], {"tag": "v1.0.0", "from_original_repository": True})
+        with open(os.path.join(self.forge, "log"), encoding="utf-8") as handle:
+            self.assertNotIn("repos/up/x/releases", handle.read())
+
+    def test_unreadable_releases_stop_it(self):
+        self.publish("feat: one")
+        os.unlink(os.path.join(self.forge, "repos_ada_x_releases_per_page_100"))
+        code, _, error = self.check("v0.1.0")
+        self.assertEqual(code, 2)
+        self.assertIn("ERROR [releases]", error)
