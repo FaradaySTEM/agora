@@ -5,6 +5,9 @@
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
 ## [2026-12-14] - Bootstrap of the agora marketplace
 
+- docs: list the `ai` plugin in the root `README.md`, say that both plugins have all their planned skills, point security reports to the private advisory form, and tick tasks 4.13 and 5.1 of the `bootstrap-skill-marketplace` change
+- test: add `test_ai_init.py`, one test for each row of the decision table of `agents_md.py`
+- feat(ai): add the `ai` plugin with its manifest, `README.md`, `agents_md.py`, `plugin_version.py` and the `/ai:init` skill, which leaves `AGENTS.md` imported by a plain-text `CLAUDE.md`, and register it in the catalogue
 - docs: make the marketplace public in the root `README.md`, `AGENTS.md`, `CONTRIBUTING.md` and `RELEASING.md` (install with `FaradaySTEM/agora`, no key needed, nothing sensitive in the history), list the new skills, and tick tasks 4.3 and 4.10 to 4.12b of the `bootstrap-skill-marketplace` change with its revised proposal, design and specs
 - feat(git): release `git` 0.2.0: document the new skills in its `README.md`, widen the plugin and catalogue descriptions and tags
 - feat(git): add `check_pr.sh` and the `/git:pr-check` skill, with tests, to report what would get a pull or merge request rejected

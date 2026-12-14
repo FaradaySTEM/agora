@@ -3,7 +3,7 @@
 Rodrigo Álvarez's personal marketplace of Claude Code plugins and skills.
 
 > [!NOTE]
-> The marketplace is being built. `git` has all its planned skills; `ai` comes next. The plan is in [openspec/changes/bootstrap-skill-marketplace/](./openspec/changes/bootstrap-skill-marketplace/tasks.md).
+> The marketplace is being built. Both plugins have all their planned skills; verification is under way. The plan is in [openspec/changes/bootstrap-skill-marketplace/](./openspec/changes/bootstrap-skill-marketplace/tasks.md).
 
 ## Install
 
@@ -12,6 +12,7 @@ Inside Claude Code:
 ```text
 /plugin marketplace add FaradaySTEM/agora
 /plugin install git@agora
+/plugin install ai@agora
 ```
 
 The repository is public, so no account or key is needed: Claude Code clones it over SSH when your key works with GitHub, and over HTTPS otherwise. To always use HTTPS, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` or add `https://github.com/FaradaySTEM/agora.git` instead.
@@ -32,6 +33,7 @@ The plugins carry the owner's parameters in [`instance.json`](./plugins/git/scri
 | Plugin | Owner | Version | Skills |
 |--------|-------|---------|--------|
 | [`git`](./plugins/git/README.md) | Rodrigo Álvarez | 0.2.0 | `/git:init`, `/git:changelogger`, `/git:changelog`, `/git:commit`, `/git:pr`, `/git:pr-check`, `/git:release`, `/git:license` |
+| [`ai`](./plugins/ai/README.md) | Rodrigo Álvarez | 0.1.0 | `/ai:init` |
 
 ### Two marketplaces with a plugin of the same name
 
@@ -80,7 +82,7 @@ openspec/                           # specification and build plan
 
 ## Contributing and security
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) and [RELEASING.md](./RELEASING.md). Report a security problem privately to the owner, never in an issue.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) and [RELEASING.md](./RELEASING.md). Report a security problem through the [private form](https://github.com/FaradaySTEM/agora/security/advisories/new), never in an issue: only the owner and you can read the report until it is published.
 
 <!-- licence:start -->
 

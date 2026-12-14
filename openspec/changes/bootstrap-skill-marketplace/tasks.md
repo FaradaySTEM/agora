@@ -60,12 +60,12 @@ before committing it. The tasks below name the known cases.
 - [x] 4.11 Write `scripts/release.py` (`check`), with tests, and the `/git:release` skill: version format, preconditions, tag history, SemVer check, annotated tag, notes from the changelog, fork safety
 - [x] 4.12 Write `scripts/license.py` (`plan`, `apply`, markers, approval exit codes, the choice among `{LICENCES}`) and the `/git:license` skill with the `{ORG_NAMESPACES}` check, from the origin's `.agents/skills/licensing/SKILL.md`, `cot/licensing.md`, `rulesets/LICENSING.md` and `rulesets/ATTRIBUTION.md`
 - [x] 4.12b Write `scripts/check_pr.sh` and the `/git:pr-check` skill from the origin's `scripts/check-pr.sh`, `rulesets/PR_CHECK.md` and `cot/pr_check.md`, with its tests; the origin's check for future changelog dates fixes Mexico City time (`TZ=CST6` and its messages): use UTC or `{LOCAL_TZ}`, as `{FORMAT_MODE}` declares. Document the CI job that runs it from a pinned marketplace version
-- [ ] 4.13 Validate the plugin, update the README table and its translations, and record the release in `CHANGELOG.md`
+- [x] 4.13 Validate the plugin, update the README table and its translations, and record the release in `CHANGELOG.md`
 - [x] 4.14 Commit the marketplace with its own changelog skill (the one of its `{FORMAT_MODE}`) and `/git:commit`, the first commit included, loading the plugin from its local folder (`claude --plugin-dir ./plugins/git`) until it is installed
 
 ## 5. `ai` plugin
 
-- [ ] 5.1 Create `plugins/ai/` with its manifest, README and the `/ai:init` skill (create, replace a link, ask on own content, migrate, idempotent, no commit)
+- [x] 5.1 Create `plugins/ai/` with its manifest, README and the `/ai:init` skill (create, replace a link, ask on own content, migrate, idempotent, no commit)
 - [ ] 5.2 Test it on each case of its decision table, including a link checked out on Windows
 
 <!-- Sections 6 to 9 (sdd, llm, security, provision) were removed: agora does not include those plugins yet. -->
