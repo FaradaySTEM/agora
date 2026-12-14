@@ -67,7 +67,8 @@ None: this is the first change of the project.
 ## Impact
 
 - **New repository** per instance (on `{GIT_HOST}`), private or public as the
-  organisation decides; members install it with their own Git credentials over SSH.
+  organisation decides; this one is public and installs
+  without an account.
 - **Users' machines:** plugins run scripts there, so every change goes through review. They
   need `git`, `ssh`, a supported Python 3 and, per plugin, the forge CLI (`glab` or `gh`), a
   container engine (security) or SSH access to a control plane (provision).

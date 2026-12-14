@@ -3,44 +3,29 @@
 Rodrigo Álvarez's personal marketplace of Claude Code plugins and skills.
 
 > [!NOTE]
-> The marketplace is being built. `git` has its first skills; the rest of it and `ai` come next. The plan is in [openspec/changes/bootstrap-skill-marketplace/](./openspec/changes/bootstrap-skill-marketplace/tasks.md).
+> The marketplace is being built. `git` has all its planned skills; `ai` comes next. The plan is in [openspec/changes/bootstrap-skill-marketplace/](./openspec/changes/bootstrap-skill-marketplace/tasks.md).
 
 ## Install
 
-Check access first; it must print a commit or fail without prompting:
-
-```bash
-git -c core.askPass= ls-remote git@github.com:FaradaySTEM/agora.git HEAD
-```
-
-Then, inside Claude Code:
+Inside Claude Code:
 
 ```text
-/plugin marketplace add git@github.com:FaradaySTEM/agora.git
+/plugin marketplace add FaradaySTEM/agora
 /plugin install git@agora
 ```
 
+The repository is public, so no account or key is needed: Claude Code clones it over SSH when your key works with GitHub, and over HTTPS otherwise. To always use HTTPS, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` or add `https://github.com/FaradaySTEM/agora.git` instead.
+
 ### Requirements
 
-- Your own SSH key, registered on GitHub with read access to this repository and loaded without a prompt.
-- `github.com` in `~/.ssh/known_hosts`.
+- Git. Each plugin's README lists what else it needs; `git`, for example, works with SSH remotes and needs a key of yours on the forge.
 - A supported Python with current security patches: 3.11.18, 3.12.16, 3.13.18, 3.14.11, 3.15.3 or any newer branch. The scripts refuse anything else with exit code `10`.
 
 `AGORA_ALLOW_PYTHON=1` lets a distribution build with backported fixes run. It is a security exception: record it.
 
-### Machines with a read-only deploy key
+### If you are not the owner
 
-Add an alias that pins the key to `~/.ssh/config`:
-
-```text
-Host github-agora
-  HostName github.com
-  User git
-  IdentityFile ~/.ssh/<deploy-key>
-  IdentitiesOnly yes
-```
-
-Then add the marketplace as `git@github-agora:FaradaySTEM/agora.git`.
+The plugins carry the owner's parameters in [`instance.json`](./plugins/git/scripts/instance.json): `/git:changelogger` dates entries in Mexico City time, and `/git:license` names the owner as the copyright holder. `/git:init`, `/git:changelog`, `/git:commit`, `/git:pr`, `/git:pr-check` and `/git:release` work with your own profile and repositories. For a marketplace of your own, fork this one and change that file.
 
 ## Plugins
 
@@ -63,7 +48,7 @@ Skills are named after the plugin, so `git@agora` and another marketplace's `git
 
 ## Updates
 
-Private marketplaces do not update automatically unless you turn it on in `/plugin`. To update by hand:
+Claude Code does not update this marketplace automatically unless you turn it on: `/plugin`, **Marketplaces** tab, `agora`. To update by hand:
 
 ```bash
 claude plugin marketplace update agora
@@ -78,7 +63,7 @@ An open session keeps the old version until `/reload-plugins` or a new session. 
 ## Team repositories
 
 ```bash
-claude plugin marketplace add git@github.com:FaradaySTEM/agora.git --scope project
+claude plugin marketplace add FaradaySTEM/agora --scope project
 ```
 
 Commit the `.claude/settings.json` it writes: whoever clones and trusts the repository is offered the marketplace.

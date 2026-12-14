@@ -22,4 +22,4 @@ claude plugin update <plugin>@agora
 
 - Open sessions keep the old version until `/reload-plugins` or a new session.
 - `plugin update` fails with «is not installed» on a machine where the plugin was never installed: install it there first with `/plugin install <plugin>@agora`.
-- Private marketplaces do not update automatically unless the user turns it on.
+- This marketplace does not update automatically unless the user turns it on in `/plugin`.

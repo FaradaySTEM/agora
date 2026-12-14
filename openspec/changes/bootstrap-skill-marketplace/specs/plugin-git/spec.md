@@ -430,7 +430,7 @@ Before publishing, the tree SHALL be clean on the source branch (`dev` if it exi
 - **THEN** the skill stops and reports it
 
 ### Requirement: Version checked against the changes
-The skill SHALL compare the requested bump with the commits and changelog entries since the previous tag (its date taken in the changelog's own zone): any breaking change requires MAJOR (MINOR while `0.x`), any feature at least MINOR, otherwise PATCH; a smaller or unexplained larger bump SHALL be questioned before publishing.
+The skill SHALL compare the requested bump with the commits and changelog entries since the previous tag (the entries its `CHANGELOG.md` did not have, so no date is compared): any breaking change requires MAJOR (MINOR while `0.x`), any feature at least MINOR, otherwise PATCH; a smaller or unexplained larger bump SHALL be questioned before publishing.
 
 #### Scenario: Feature released as a patch
 - **WHEN** the range holds a `feat` commit and the user asks for a PATCH version
@@ -470,7 +470,7 @@ In a `corporate` instance, `{LICENCES}` SHALL hold exactly one licence, which th
 - **THEN** the skill keeps GPLv3 and only updates the year and holder if needed
 
 ### Requirement: Licence footer between markers
-The skill SHALL write the licence footer, crediting the author from the profile (with job title and company in a `corporate` instance, the name only in a `personal` one), between `<!-- licence:start -->` and `<!-- licence:end -->` in `README.md` and every `README.<lang>.md`, in `{LICENCE_FOOTER_LANGUAGE}` unless the user asks for another, changing nothing outside the markers.
+The skill SHALL write the licence footer, crediting the author from the profile (with job title and company in a `corporate` instance, with the account on the forge in a `personal` one), between `<!-- licence:start -->` and `<!-- licence:end -->` in `README.md` and every `README.<lang>.md`, in `{LICENCE_FOOTER_LANGUAGE}` unless the user asks for another, changing nothing outside the markers.
 
 #### Scenario: README with an unmarked footer
 - **WHEN** a README already has credit lines without markers

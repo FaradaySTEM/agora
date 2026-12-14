@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this marketplace repository.
 
 ## What this repository is
 
-`agora` is Rodrigo Álvarez's personal marketplace of Claude Code plugins, hosted in the `FaradaySTEM` organisation. Add it with `/plugin marketplace add git@github.com:FaradaySTEM/agora.git` and install plugins as `/plugin install <plugin>@agora`.
+`agora` is Rodrigo Álvarez's personal, public marketplace of Claude Code plugins, hosted in the `FaradaySTEM` organisation. Add it with `/plugin marketplace add FaradaySTEM/agora` and install plugins as `/plugin install <plugin>@agora`.
 
 It is being built from the OpenSpec change `openspec/changes/bootstrap-skill-marketplace/`: read its `design.md` for the decisions and work through its `tasks.md` in order.
 

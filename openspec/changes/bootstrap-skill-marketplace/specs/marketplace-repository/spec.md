@@ -171,16 +171,19 @@ The repository root SHALL hold `README.md`, its translations, `CONTRIBUTING.md`,
 - **WHEN** a plugin's version changes
 - **THEN** its row in the README table shows the new version and skills in `README.md` and every translation, in the same commit
 
-### Requirement: Installation over SSH without prompts
-The README SHALL state that members install with their own Git credentials over SSH, that every machine needs a key with read access that loads without a prompt and the forge host in `known_hosts`, and SHALL give a non-interactive access check.
+### Requirement: Installation without an account
+The marketplace repository SHALL be public. The README SHALL show how to add it with the forge's shorthand, state that no account or key is needed and how to force HTTPS, and tell apart what installing needs from what each plugin needs to work.
 
-#### Scenario: Checking access before installing
-- **WHEN** a member runs `git -c core.askPass= ls-remote {MARKETPLACE_URL} HEAD`
-- **THEN** it either prints a commit or fails without prompting, telling them whether installation will work
+#### Scenario: Machine without an SSH key
+- **WHEN** someone with no key on the forge adds the marketplace
+- **THEN** it is cloned over HTTPS without prompting and its plugins can be installed
 
-#### Scenario: Machine with a read-only deploy key
-- **WHEN** a machine reads the marketplace through a deploy key instead of the member's own key
-- **THEN** the README shows an SSH host alias in `~/.ssh/config` that pins that key, and the marketplace URL written with that alias
+### Requirement: Other people's use is explained
+The README SHALL say which skills carry the owner's parameters (time zone, licence holder), which ones work for anybody, and that a marketplace of one's own starts from a fork and its instance file.
+
+#### Scenario: Someone else installs the Git plugin
+- **WHEN** a person who is not the owner reads the README
+- **THEN** they learn that `/git:license` names the owner as the copyright holder before they run it
 
 ### Requirement: Team repositories can declare the marketplace
 The README SHALL document `claude plugin marketplace add {MARKETPLACE_URL} --scope project`, which writes the entry to the repository's `.claude/settings.json` so whoever clones and trusts the repository sees the marketplace.
@@ -190,7 +193,7 @@ The README SHALL document `claude plugin marketplace add {MARKETPLACE_URL} --sco
 - **THEN** a member who clones the repository and trusts the folder is offered the marketplace
 
 ### Requirement: Updates are documented
-The README SHALL state that automatic updates are off for private marketplaces, how to turn them on or update by hand (`/plugin marketplace update {MARKETPLACE}`), that an open session keeps its version until `/reload-plugins` or a new session, and that each plugin is installed once on every machine before it can be updated.
+The README SHALL state that automatic updates are off by default for this marketplace, how to turn them on or update by hand (`/plugin marketplace update {MARKETPLACE}`), that an open session keeps its version until `/reload-plugins` or a new session, and that each plugin is installed once on every machine before it can be updated.
 
 #### Scenario: New plugin version published
 - **WHEN** a member wants the version just released

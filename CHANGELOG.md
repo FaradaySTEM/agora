@@ -5,6 +5,12 @@
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
 ## [2026-12-14] - Bootstrap of the agora marketplace
 
+- docs: make the marketplace public in the root `README.md`, `AGENTS.md`, `CONTRIBUTING.md` and `RELEASING.md` (install with `FaradaySTEM/agora`, no key needed, nothing sensitive in the history), list the new skills, and tick tasks 4.3 and 4.10 to 4.12b of the `bootstrap-skill-marketplace` change with its revised proposal, design and specs
+- feat(git): release `git` 0.2.0: document the new skills in its `README.md`, widen the plugin and catalogue descriptions and tags
+- feat(git): add `check_pr.sh` and the `/git:pr-check` skill, with tests, to report what would get a pull or merge request rejected
+- feat(git): add `license.py`, the `/git:license` skill and the `GPL-3.0-or-later` and `MIT` texts, with tests, to apply the licence file and the credit footer
+- feat(git): add `release.py` and the `/git:release` skill for semantic releases with an annotated tag and notes from the changelog
+- feat(git): add `forge.py`, with tests, and the `/git:pr` skill to open pull requests on GitHub and merge requests on GitLab
 - ci: install Gitleaks once, from shared `GITLEAKS_VERSION` and `GITLEAKS_SHA256` variables, so that the script tests and the history scan use the same checksum-verified binary
 - docs: tick tasks 2.7, 4.14 and 10.1 of the `bootstrap-skill-marketplace` change as done
 - ci: drop the unproven-validation note from the workflow and close its `TODO.md` item now that `claude plugin validate` has run unauthenticated on GitHub's runners

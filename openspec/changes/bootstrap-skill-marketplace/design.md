@@ -22,10 +22,10 @@ Claude Code constraints that every decision respects:
   folder with `.claude-plugin/plugin.json`, and its skills are `skills/<skill>/SKILL.md`.
 - Skills are invoked as `/<plugin>:<skill>`. `${CLAUDE_PLUGIN_ROOT}` is substituted in skill
   bodies, but it is not an environment variable inside Bash.
-- Users receive an update only when the plugin's `version` changes; private marketplaces do
-  not update automatically.
-- Claude Code clones with the machine's `git` and never prompts for a password, so every
-  machine needs a key with read access; a read-only deploy key also needs an SSH host alias.
+- Users receive an update only when the plugin's `version` changes; third-party
+  marketplaces, public or private, do not update automatically unless the user turns it on.
+- Claude Code clones with the machine's `git` and never prompts for a password. This
+  repository is public, so no key is needed: a GitHub shorthand falls back to HTTPS.
 - `claude plugin update` fails with "is not installed" for a plugin never installed on that
   machine: plugins are installed one by one on each machine first.
 - A relative Markdown link to `references/` does not resolve inside an installed skill: a
@@ -75,7 +75,7 @@ Every placeholder in the specs is one of these. An instance records its values i
 | `{COMPANY_FIELDS}` | Company data each user's profile holds (`corporate` only); the company's own name and legal name come from `{ORG}` and `{LICENCE_HOLDER}` | not applicable (`personal`) |
 | `{GIT_HOST}` | Forge of the marketplace and of most repositories: `gitlab` or `github` | `github` |
 | `{GIT_HOST_DOMAIN}` | SSH host of that forge | `github.com` |
-| `{MARKETPLACE_URL}` | SSH URL of the marketplace repository | `git@github.com:FaradaySTEM/agora.git` |
+| `{MARKETPLACE_URL}` | Public HTTPS URL of the marketplace repository; the README uses the shorthand `FaradaySTEM/agora` | `https://github.com/FaradaySTEM/agora.git` |
 | `{ORG_NAMESPACES}` | Forge namespaces whose repositories belong to `{ORG}`: the company's groups, or the person's own namespace | `FaradaySTEM`, `incognia` |
 | `{EMAIL_DOMAINS}` | Email domains allowed for commits, the first one preferred (`corporate` only; `personal` has no allow-list) | not applicable (`personal`) |
 | `{DOC_LANGUAGE}` | Language of `README.md` (source of truth) and every other document | international English (UK), like the other `FaradaySTEM` repositories |
@@ -306,7 +306,7 @@ the same day: its rules were one person's) and `hedgedoc-commit` (one upstream p
   compared in CI; an environment escape hatch recorded as a security exception.
 - [Translations drift from the source README] → same-commit rule and a structural check
   (sections, code blocks, table rows) before every commit.
-- [Private marketplaces do not auto-update] → README documents the manual update; the
+- [Third-party marketplaces do not auto-update by default] → README documents the manual update; the
   version bump is part of every release.
 - [Two copies of each requirement in `rules` (main spec and change delta)] → edited
   together; `scripts/check-marketplace.sh` in `rules` validates them and compares the main

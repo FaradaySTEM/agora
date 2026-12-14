@@ -55,6 +55,6 @@ for f in plugins/*/scripts/python_check.py; do cmp scripts/python_check.py "$f";
 ## Review and security
 
 - The owner pushes to `main`; everyone else opens a pull request, which the owner reviews.
-- No tokens, passwords, private keys or large binaries in the repository.
+- The repository is public: no tokens, passwords, private keys, internal addresses, third-party personal data or large binaries, in the files or in the history.
 - Plugins run code on every installer's machine: standard library only, no downloaded binaries.
 - The rules every skill follows (secrets, confirmation, non-interactive commands) are in [AGENTS.md](./AGENTS.md#plugin-rules).
