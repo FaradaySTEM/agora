@@ -20,6 +20,16 @@
         "release",
         "licence"
       ]
+    },
+    {
+      "name": "ai",
+      "source": "./plugins/ai",
+      "description": "Instructions for AI coding agents: AGENTS.md as the single source of each repository, imported by a plain-text CLAUDE.md / Instrucciones para agentes de código con IA: AGENTS.md como única fuente de cada repositorio, importado por un CLAUDE.md de texto plano",
+      "tags": [
+        "agents",
+        "agents-md",
+        "instructions"
+      ]
     }
   ]
 }
