@@ -1,5 +1,6 @@
 """Tests for the profile, repository set-up and version warning of plugins/git."""
 
+import importlib.util
 import json
 import os
 import shutil
@@ -7,10 +8,16 @@ import stat
 import subprocess
 import sys
 import unittest
+from unittest import mock
 
-from git_helpers import SCRIPTS, Sandbox
+from git_helpers import SCRIPTS, Sandbox, needs_shell_fakes
 
 import instance  # noqa: E402  (git_helpers puts the scripts in sys.path)
+
+# Loaded by path: the standard library has a module called profile too.
+_spec = importlib.util.spec_from_file_location("agora_profile", os.path.join(SCRIPTS, "profile.py"))
+profile_script = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(profile_script)
 
 CORPORATE = {
     "project_mode": "corporate",
@@ -19,6 +26,7 @@ CORPORATE = {
 }
 
 
+@needs_shell_fakes
 class ProfileCase(Sandbox):
     def key(self, name, account=None, kind="ED25519", extra=""):
         path = os.path.join(self.home, ".ssh", name)
@@ -270,6 +278,16 @@ class PluginVersionTest(Sandbox):
         self.assertEqual(self.gate(old).count("WARNING [plugin]"), 1)
         self.assertNotIn("WARNING [plugin]", self.gate(new))
         self.assertNotIn("WARNING [plugin]", self.run_script("commit_trailer.py").stderr, "local folder")
+
+
+class LanguageTest(unittest.TestCase):
+    def test_windows_names_the_locale_in_words(self):
+        empty = {"LC_ALL": "", "LC_MESSAGES": "", "LANG": ""}
+        with mock.patch.dict(os.environ, empty), mock.patch.object(profile_script.sys, "platform", "win32"):
+            with mock.patch.object(profile_script.locale, "getlocale", return_value=("Spanish_Mexico", "1252")):
+                self.assertEqual(profile_script.detected_language({"conversation_languages": ["en", "es"]}), "es")
+            with mock.patch.object(profile_script.locale, "getlocale", return_value=("English_United Kingdom", "1252")):
+                self.assertEqual(profile_script.detected_language({"conversation_languages": ["es", "en"]}), "en")
 
 
 if __name__ == "__main__":

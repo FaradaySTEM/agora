@@ -349,6 +349,8 @@ def detected_language(data):
         pass
     for candidate in candidates:
         code = re.split(r"[_.\-]", candidate or "")[0].lower()
+        # Windows names the locale in English words, such as Spanish_Mexico.
+        code = {"spanish": "es", "english": "en"}.get(code, code)
         if code in languages:
             return code
     return languages[0]
@@ -516,7 +518,8 @@ def cmd_values(args, data):
     forge = profile["forges"].get(remote["host"])
     if not forge:
         raise FieldError("forges", f"the profile has no key for {remote['host']}")
-    for value in (profile["name"], profile["email"], str(key_path(forge))):
+    # The key path ends up in core.sshCommand, which Git runs through sh: forward slashes on Windows too.
+    for value in (profile["name"], profile["email"], key_path(forge).as_posix()):
         print(value)
     return None
 

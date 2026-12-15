@@ -7,7 +7,7 @@ import shutil
 import string
 import unittest
 
-from git_helpers import Sandbox
+from git_helpers import Sandbox, needs_shell_fakes
 
 # Built at run time, so this file never holds anything that looks like a secret.
 TOKEN = "ghp_" + "".join(random.Random(7).choices(string.ascii_letters + string.digits, k=36))
@@ -33,6 +33,7 @@ class ScanCase(Sandbox):
         return result.returncode, json.loads(result.stdout) if result.stdout else None, result.stderr
 
 
+@needs_shell_fakes
 class FakeScannerTest(ScanCase):
     """What the script does with each answer, without Gitleaks installed."""
 
@@ -84,6 +85,7 @@ class FakeScannerTest(ScanCase):
 
 
 class MissingScannerTest(ScanCase):
+    @unittest.skipIf(os.name == "nt", "a PATH with only git needs git.exe and its DLLs on Windows")
     def test_gitleaks_is_not_installed(self):
         os.symlink(shutil.which("git"), os.path.join(self.bin, "git"))
         code, data, error = self.scan("staged", PATH=self.bin)

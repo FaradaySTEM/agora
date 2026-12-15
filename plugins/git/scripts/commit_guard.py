@@ -375,11 +375,16 @@ def named_repositories(command, cwd):
     # Paths inside heredocs and nested quotes, where shlex gives up or sees one long word.
     words += [match[1] for match in re.findall(r"(['\"])(.+?)\1", command)]
     words += re.findall(r"(?:~|\.{1,2})?/[^\s'\"`;|&<>()$]+", command)
+    if os.name == "nt":
+        # Drive paths, which the POSIX lexer strips of their backslashes, as PowerShell writes them.
+        words += re.findall(r"[A-Za-z]:[\\/][^\s'\"`;|&<>()$]*", command)
     folders = [cwd]
     for word in dict.fromkeys(words):
         for part in {word, word.split("=", 1)[-1]}:
             if len(part) > 4096 or "\n" in part or not re.search(r"[/\\]|^\.\.$|^~", part):
                 continue
+            if os.name == "nt":
+                part = re.sub(r"^/([A-Za-z])(?=/|$)", r"\1:", part)  # Git Bash's /c/Users is C:/Users
             part = os.path.expandvars(os.path.expanduser(part.replace("\\ ", " ")))
             path = os.path.join(cwd, part)
             while path and not os.path.isdir(path) and os.path.dirname(path) != path:

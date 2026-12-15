@@ -3,7 +3,7 @@
 import json
 import os
 
-from git_helpers import Sandbox
+from git_helpers import Sandbox, needs_shell_fakes
 
 # Answers `auth status` and `api <path>` from the files of $FAKE_FORGE; anything else fails.
 FAKE_CLI = """#!/bin/sh
@@ -15,6 +15,7 @@ cat "$FAKE_FORGE/$name" 2>/dev/null
 """
 
 
+@needs_shell_fakes
 class ForgeCase(Sandbox):
     def setUp(self):
         super().setUp()

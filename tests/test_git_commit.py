@@ -3,13 +3,15 @@
 import itertools
 import json
 import os
+import shlex
+import socket
 import stat
 import subprocess
 import sys
 import time
 import unittest
 
-from git_helpers import SCRIPTS, Sandbox
+from git_helpers import BASH, SCRIPTS, Sandbox, posix_path
 
 SESSION = "11111111-2222-3333-4444-555555555555"
 
@@ -115,7 +117,7 @@ class GuardCase(Sandbox):
         """The session runs a shell command."""
         number = next(self.ids)
         self.hook("PreToolUse", "Bash", {"command": command}, number)
-        subprocess.run(["bash", "-c", command], cwd=self.repo, env=self.env, capture_output=True)
+        subprocess.run([BASH, "-c", command], cwd=self.repo, env=self.env, capture_output=True)
         self.hook(event, "Bash", {"command": command}, number)
 
     def check(self, *args, repo=None):
@@ -210,7 +212,7 @@ class GuardTest(GuardCase):
         self.git("worktree", "add", "-q", tree)
         self.write("theirs.txt", "x\n", tree)
         script = self.write("write.sh", f"echo x > '{tree}/new.txt'\n", self.home)
-        self.shell(f"sh {script}")
+        self.shell(f"sh '{script}'")
         self.git("add", "-A", cwd=tree)
         self.assertEqual(self.check(repo=tree)[1], {"new.txt": "own", "theirs.txt": "unseen"})
 
@@ -218,7 +220,7 @@ class GuardTest(GuardCase):
         other = self.make_repo("other")
         self.edit("mine.txt", "x\n", other)
         script = self.write("write.sh", f"echo x > '{other}/new.txt'\n", self.home)
-        self.shell(f"sh {script}")
+        self.shell(f"sh '{script}'")
         self.git("add", "-A", cwd=other)
         self.assertEqual(self.check(repo=other)[:2], (0, {"mine.txt": "own", "new.txt": "own"}))
 
@@ -251,7 +253,31 @@ class GuardTest(GuardCase):
         other = self.make_repo("other repo")
         self.write("z.txt", "z\n", other)
         self.commit_all(repo=other)
-        self.shell(f"python3 - <<'PY'\nopen('{other}/z.txt', 'a').write('more\\n')\nPY")
+        posix = posix_path(other)  # a Windows path in a Python literal would read \U as an escape
+        python = shlex.quote(posix_path(sys.executable))  # Windows may have no python3 command
+        self.shell(f"{python} - <<'PY'\nopen('{posix}/z.txt', 'a').write('more\\n')\nPY")
+        self.git("add", "-A", cwd=other)
+        self.assertEqual(self.check(repo=other)[:2], (0, {"z.txt": "own"}))
+
+    @unittest.skipUnless(os.name == "nt", "Windows paths")
+    def test_git_bash_drive_folder_naming_another_repository(self):
+        other = self.make_repo("other")
+        self.write("z.txt", "z\n", other)
+        self.commit_all(repo=other)
+        drive, rest = os.path.splitdrive(other)
+        self.shell(f"echo more >> /{drive[0].lower()}{posix_path(rest)}/z.txt")
+        self.git("add", "-A", cwd=other)
+        self.assertEqual(self.check(repo=other)[:2], (0, {"z.txt": "own"}))
+
+    @unittest.skipUnless(os.name == "nt", "Windows paths")
+    def test_powershell_command_naming_another_repository(self):
+        other = self.make_repo("other")
+        self.write("z.txt", "z\n", other)
+        self.commit_all(repo=other)
+        values, number = {"command": f"Add-Content -Path {other}\\z.txt -Value more"}, next(self.ids)
+        self.hook("PreToolUse", "PowerShell", values, number)
+        self.write("z.txt", "z\nmore\n", other)
+        self.hook("PostToolUse", "PowerShell", values, number)
         self.git("add", "-A", cwd=other)
         self.assertEqual(self.check(repo=other)[:2], (0, {"z.txt": "own"}))
 
@@ -292,6 +318,8 @@ class GuardTest(GuardCase):
         self.edit(".env", "TOKEN=abc\n")
         self.edit("a.txt", "x\n")
         self.assertFalse(os.path.exists(old))
+        if os.name == "nt":  # Windows keeps no POSIX modes: the folder is private through the user's profile
+            return
         for folder, _, names in os.walk(os.path.join(self.cache, "ledgers")):
             self.assertEqual(stat.S_IMODE(os.stat(folder).st_mode), 0o700)
             for name in names:
@@ -327,7 +355,7 @@ class GateTest(GuardCase):
         self.assertEqual(json.loads(self.gate().stdout), {"gated": False})
 
     def test_gated_repository(self):
-        here = os.uname().nodename
+        here = socket.gethostname()
         self.write(
             "AGENTS.md",
             f"# Rules\n\n## Commit gate\n\n- `far` on `elsewhere`\n- `near` on `{here}`\n\n## Other\n\n- `no`\n",

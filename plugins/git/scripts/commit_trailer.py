@@ -458,7 +458,8 @@ def main():
         if tool == "agy":
             tool = "antigravity"
         if args.message_file:
-            print(message_file(tool, args))
+            # Forward slashes: the path goes into bash commands, where Windows backslashes are escapes.
+            print(message_file(tool, args).as_posix())
             return 0
         if tool == "codex":
             trailer, effort_known = codex_trailer(codex_context(args.sessions_dir, args.thread_id))

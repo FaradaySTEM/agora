@@ -108,7 +108,8 @@ def licence_text(spdx, data):
     if spdx not in SHORT or not template.is_file():
         fail("licence", f"the plugin has no text for {spdx}")
     year = str(datetime.date.today().year)
-    return read(template).replace("{YEAR}", year).replace("{HOLDER}", data["licence_holder"])
+    # Git for Windows may check the template out with CRLF: the licence is always written with LF.
+    return read(template).replace("\r\n", "\n").replace("{YEAR}", year).replace("{HOLDER}", data["licence_holder"])
 
 
 def identify(text):

@@ -46,6 +46,18 @@ esac
 """
 
 
+# The bash on PATH: on Windows, a bare "bash" finds WSL's launcher in System32 before Git Bash.
+BASH = shutil.which("bash") or "bash"
+
+# The fake ssh, ssh-keygen, gh and gitleaks are shell scripts, which Windows does not execute.
+needs_shell_fakes = unittest.skipIf(os.name == "nt", "the fake tools are shell scripts, which Windows does not run")
+
+
+def posix_path(path):
+    """A path that a shell line keeps as it is."""
+    return path.replace(os.sep, "/")
+
+
 class Sandbox(unittest.TestCase):
     """A temporary home, so no test reads or writes the user's own files."""
 
@@ -63,8 +75,10 @@ class Sandbox(unittest.TestCase):
             os.chmod(path, 0o755)
         private = ("AGORA_", "GIT_", "CLAUDE")
         self.env = {k: v for k, v in os.environ.items() if k == "AGORA_ALLOW_PYTHON" or not k.startswith(private)}
+        # Windows reads the home from USERPROFILE, not HOME: set both, or keygen writes to the real ~/.ssh.
         self.env.update(
             HOME=self.home,
+            USERPROFILE=self.home,
             PATH=self.bin + os.pathsep + os.environ["PATH"],
             REAL_KEYGEN=shutil.which("ssh-keygen") or "ssh-keygen",
             FAKE_SSH_LOG=os.path.join(self.tmp, "ssh.log"),
@@ -74,7 +88,7 @@ class Sandbox(unittest.TestCase):
         )
 
     def run_script(self, name, *args, cwd=None, stdin=None, **env):
-        command = ["bash"] if name.endswith(".sh") else [sys.executable]
+        command = [BASH] if name.endswith(".sh") else [sys.executable]
         return subprocess.run(
             [*command, os.path.join(SCRIPTS, name), *args],
             cwd=cwd or self.tmp,
