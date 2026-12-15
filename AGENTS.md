@@ -33,6 +33,8 @@ It is being built from the OpenSpec change `openspec/changes/bootstrap-skill-mar
 - Helper scripts: Python standard library only, `import python_check; python_check.require()` first, one JSON object on standard output, errors on standard error as `ERROR [field] reason`, exit codes documented in the header.
 - Secrets never reach the repository, a command line, an output or the conversation: masked dialog, temporary file with mode `600`, standard input.
 - The model talks and decides; scripts act and validate.
+- Fix a defect with the smallest change. Ask before adding test infrastructure, CI jobs or new requirements.
+- Skills, hooks and scripts work the same on macOS, Linux and Windows (Git Bash): forward slashes in any path printed for a shell or Git's configuration, LF when writing from a template, and no POSIX-only module without a fallback.
 - Commands are non-interactive: `--no-pager`, no editors, messages and descriptions from files.
 - Show a draft or plan and wait for explicit confirmation before any outward or destructive action. A skill never merges, approves or closes requests.
 - Skills talk in the language of the user's profile (`es` or `en`); commits, request titles and wiki comments stay in international English (UK).

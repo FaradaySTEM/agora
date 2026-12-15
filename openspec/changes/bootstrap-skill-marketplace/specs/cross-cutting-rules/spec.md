@@ -179,3 +179,14 @@ Helper scripts SHALL print results as JSON on standard output, errors on standar
 #### Scenario: Invalid profile field
 - **WHEN** a profile of a `corporate` instance is saved with an email outside `{EMAIL_DOMAINS}`
 - **THEN** the script exits non-zero and prints `ERROR [email]` with the reason, so the skill asks only that field again
+
+### Requirement: Skills work on macOS, Linux and Windows
+Every skill, hook and helper script SHALL behave the same on macOS, Linux and Windows, where Claude Code runs commands in Git Bash. A path that a script prints for a shell command or for Git's configuration SHALL use forward slashes, and a file written from a template SHALL keep LF line endings whatever the checkout's.
+
+#### Scenario: Licence written on Windows
+- **WHEN** `/git:license` writes `LICENSE` on Windows, where Git checked the template out with CRLF
+- **THEN** the file has LF line endings, as on macOS and Linux
+
+#### Scenario: Key path in the repository's configuration
+- **WHEN** `/git:init` sets `core.sshCommand` on Windows
+- **THEN** the key path uses forward slashes, so Git's sh keeps it as it is

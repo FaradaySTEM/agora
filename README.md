@@ -19,6 +19,7 @@ The repository is public, so no account or key is needed: Claude Code clones it 
 
 ### Requirements
 
+- macOS, Linux or Windows; on Windows, Claude Code with Git Bash.
 - Git. Each plugin's README lists what else it needs; `git`, for example, works with SSH remotes and needs a key of yours on the forge.
 - A supported Python with current security patches: 3.11.18, 3.12.16, 3.13.18, 3.14.11, 3.15.3 or any newer branch. The scripts refuse anything else with exit code `10`.
 

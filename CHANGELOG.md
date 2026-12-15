@@ -5,6 +5,10 @@
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
 ## [2026-12-14] - Bootstrap of the agora marketplace
 
+- docs: require that skills, hooks and scripts work the same on macOS, Linux and Windows (Git Bash) in `AGENTS.md` and a new requirement of the `cross-cutting-rules` spec, list the supported systems in the root `README.md`, and tick tasks 4.7, 5.2, 10.3, 10.4, 11.4 and 11.5 of the `bootstrap-skill-marketplace` change
+- feat(git): release `git` 0.2.1 with its Windows fixes, and show the new version in the root `README.md`
+- fix(git): make the scripts behave the same on Windows: forward slashes in the key path and the message file path, LF in the written licence, Git Bash and PowerShell drive paths in the commit guard and the Windows locale names in the profile language, with tests that skip the shell-script fakes there
+- ci: run the workflow jobs on `ubuntu-26.04` instead of `ubuntu-latest`
 - docs: list the `ai` plugin in the root `README.md`, say that both plugins have all their planned skills, point security reports to the private advisory form, and tick tasks 4.13 and 5.1 of the `bootstrap-skill-marketplace` change
 - test: add `test_ai_init.py`, one test for each row of the decision table of `agents_md.py`
 - feat(ai): add the `ai` plugin with its manifest, `README.md`, `agents_md.py`, `plugin_version.py` and the `/ai:init` skill, which leaves `AGENTS.md` imported by a plain-text `CLAUDE.md`, and register it in the catalogue

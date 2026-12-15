@@ -49,7 +49,7 @@ before committing it. The tasks below name the known cases.
 - [x] 4.4 Write the plugin's instance data file (`scripts/instance.json`, from the kit's `templates/instance.corporate.json` or `templates/instance.personal.json`, with the keys `project_mode`, `org`, `org_namespaces` (`{ORG_NAMESPACES}`, for `/git:license`), `forge_host` (`{GIT_HOST_DOMAIN}`, the forge of the profile's main key), `licence_holder`, `licences` (SPDX list, first one the default), `licence_footer_language` (`{LICENCE_FOOTER_LANGUAGE}`), `email_domains`, `company_fields`, `format_mode`, `local_tz` and `region_language`) that the profile, licence and changelog skills read
 - [x] 4.5 Write the `/git:changelog` skill (UTC, international English (UK), deterministic modes, insert-only edits, forked context, format gate in create mode)
 - [x] 4.6 Write the `/git:changelogger` skill (`TZ={LOCAL_TZ}` as a POSIX string, repository language, format gate in create mode) and the language reference it reads as `${CLAUDE_PLUGIN_ROOT}/references/<file>.md`, starting from the origin's `.agents/skills/changelogger/SKILL.md`, `cot/changelog.md`, the changelog section of `rulesets/COMMITTING.md` and `rulesets/LINGUISTICS.md` (which already prescribes `TZ=CST6`)
-- [ ] 4.7 Test `/git:changelogger` in Git Bash on Windows between 18:00 and 23:59 local time: the entry keeps the local date
+- [x] 4.7 Test `/git:changelogger` in Git Bash on Windows between 18:00 and 23:59 local time: the entry keeps the local date
 - [x] 4.8 Write `scripts/commit_trailer.py` (four agents, active session only, and `--message-file` printing `<tmp>/<tool>-<session-id>-commit.txt`), starting from the origin's `scripts/commit_trailer.py`; no separate message-file script
 - [x] 4.9 Write the `/git:commit` skill, inline (never `context: fork`), from the origin's `.agents/skills/commit/SKILL.md` and `cot/committing.md`: identity check, changelog gate, atomic plan, message file from the trailer helper or `mktemp` outside an agent session, message checked against the staged diff, push and clean-up
 - [x] 4.9b Write `scripts/commit_guard.py` (`hook`, `check`, `gate`) with the plugin's `hooks/hooks.json` (before and after every file tool and shell command; always exit 0) and its tests: a private per-session ledger of edits, the foreign lines check that `/git:commit` runs before every commit, and the optional commit gate declared in `AGENTS.md`
@@ -66,7 +66,7 @@ before committing it. The tasks below name the known cases.
 ## 5. `ai` plugin
 
 - [x] 5.1 Create `plugins/ai/` with its manifest, README and the `/ai:init` skill (create, replace a link, ask on own content, migrate, idempotent, no commit)
-- [ ] 5.2 Test it on each case of its decision table, including a link checked out on Windows
+- [x] 5.2 Test it on each case of its decision table, including a link checked out on Windows
 
 <!-- Sections 6 to 9 (sdd, llm, security, provision) were removed: agora does not include those plugins yet. -->
 
@@ -74,14 +74,14 @@ before committing it. The tasks below name the known cases.
 
 - [x] 10.1 Add a CI job that compares every copy of `python_check.py` with `scripts/python_check.py`
 - [ ] 10.2 Starting from the kit's `ci/gitlab-ci.yaml` or `ci/github.yaml` (by `{GIT_HOST}`), add a CI job that runs `claude plugin validate` on the marketplace and every plugin on each merge or pull request, on a glibc slim image with an explicit version
-- [ ] 10.3 If `{CATALOGUE}` is enabled, write `scripts/build_catalogue.py` and a job that publishes the page from the default branch on an isolated runner
-- [ ] 10.4 Turn off the forge's shared fallback runners if the instance's policy requires its own, and put tags on every job
+- [x] 10.3 If `{CATALOGUE}` is enabled, write `scripts/build_catalogue.py` and a job that publishes the page from the default branch on an isolated runner (not applicable: `{CATALOGUE}` is `no`)
+- [x] 10.4 Turn off the forge's shared fallback runners if the instance's policy requires its own, and put tags on every job (not applicable: no policy asks for runners of one's own, and GitHub's are used)
 
 ## 11. Verification
 
 - [ ] 11.1 Install every plugin from scratch, one by one, on a clean machine without an SSH key, following only the README; then check that `claude plugin update` works there
 - [ ] 11.2 Run `/git:init`, `/git:changelog`, `/git:commit`, `/git:pr` and `/git:release` on a real repository of each forge, a fork included, checking nothing lands upstream
 - [ ] 11.3 Run the Git workflow with one member per team and conversation language
-- [ ] 11.4 Have a native speaker review each README translation
-- [ ] 11.5 Add `CODEOWNERS` once a second team publishes a plugin
+- [x] 11.4 Have a native speaker review each README translation (not applicable: there are no README translations)
+- [x] 11.5 Add `CODEOWNERS` once a second team publishes a plugin (not applicable: a `personal` instance has one owner)
 - [ ] 11.6 Record open items in `TODO.md` and archive this change
