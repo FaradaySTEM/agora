@@ -32,7 +32,7 @@ The plugins carry the owner's parameters in [`instance.json`](./plugins/git/scri
 
 | Plugin | Owner | Version | Skills |
 |--------|-------|---------|--------|
-| [`git`](./plugins/git/README.md) | Rodrigo Álvarez | 0.2.0 | `/git:init`, `/git:changelogger`, `/git:changelog`, `/git:commit`, `/git:pr`, `/git:pr-check`, `/git:release`, `/git:license` |
+| [`git`](./plugins/git/README.md) | Rodrigo Álvarez | 0.2.1 | `/git:init`, `/git:changelogger`, `/git:changelog`, `/git:commit`, `/git:pr`, `/git:pr-check`, `/git:release`, `/git:license` |
 | [`ai`](./plugins/ai/README.md) | Rodrigo Álvarez | 0.1.0 | `/ai:init` |
 
 ### Two marketplaces with a plugin of the same name

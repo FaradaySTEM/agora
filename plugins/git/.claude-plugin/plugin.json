@@ -1,6 +1,6 @@
 {
   "name": "git",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Git workflow: per-user identity and SSH key, changelogs in UTC or local time, atomic commits behind a changelog gate, pull and merge requests, releases and licences / Flujo de Git: identidad y llave SSH por usuario, CHANGELOG en UTC o en hora local, commits atómicos con el CHANGELOG como requisito, pull requests y merge requests, releases y licencias",
   "license": "GPL-3.0-or-later",
   "author": {
